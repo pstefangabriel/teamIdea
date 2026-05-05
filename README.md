@@ -29,7 +29,7 @@ This Internet of Things (IoT) project utilizes a Raspberry Pi 5 to serve as a re
 *   **Hardware Control Library:** `lgpio` - [Link](https://abyz.me.uk/lg/py_lgpio.html)
 
 ## Setup and Build
-1.  **Hardware Assembly:** With the Pi powered off, place the S8050 transistor on the breadboard. Connect the GPIO 17 pin through the 1kΩ resistor to the transistor's Base. Connect the Emitter to Ground. Connect the Pi's power output to the LED's Anode, and route the LED's Cathode through the 330Ω resistor into the transistor's Collector.
+1.  **Hardware Assembly:** With the Pi powered off, place the S8050 transistor on the breadboard. Connect the GPIO 17 pin through the 1kΩ resistor to the transistor's Base. Connect the Emitter to Ground. Connect the Pi's power output to the Anodes of the 5 parallel LEDs. Route the Cathodes of the LEDs through the 330Ω resistor into the transistor's Collector.
 2.  **Software Environment:** Boot the Raspberry Pi and open a terminal.
 3.  **Install Dependencies:** Run the following commands to ensure the GPIO controller and mobile app framework are installed:
     ```bash
@@ -39,11 +39,11 @@ This Internet of Things (IoT) project utilizes a Raspberry Pi 5 to serve as a re
 4.  **Application Setup:** Save the provided Python Flask script as `morse_server.py` in your home directory.
 
 ## Running
-1.  Open a terminal on the Raspberry Pi.
+1.  Open a terminal on the Raspberry Pi and navigate to the project folder.
 2.  Find your Pi's IP address by typing `hostname -I` (e.g., 192.168.1.15).
 3.  Start the IoT server by executing: 
     ```bash
-    python3 morse_server.py
+    python3 app.py
     ```
 4.  The terminal will display a confirmation that the server is running on port 5000.
 5.  Open your smartphone, ensure it is on the same Wi-Fi network, and navigate to the IP address and port (e.g., `http://192.168.1.15:5000`).
