@@ -109,37 +109,3 @@ def transmit_text(text: str):
             time.sleep(WORD_PAUSE)
 
     print()  # linie noua la final
-
-
-def main():
-    print("=" * 45)
-    print("  Morse Code LED Transmitter - Raspberry Pi 5")
-    print("=" * 45)
-    print(f"  DOT  = {DOT_TIME:.2f}s  |  DASH = {DASH_TIME:.2f}s")
-    print(f"  Pauza litera = {LETTER_PAUSE:.2f}s  |  Pauza cuvant = {WORD_PAUSE:.2f}s")
-    print("  Scrie 'exit' sau apasa Ctrl+C pentru a iesi.\n")
-
-    try:
-        while True:
-            text = input("Introdu text: ").strip()
-
-            if not text:
-                print("  (text gol, incearca din nou)\n")
-                continue
-
-            if text.lower() == 'exit':
-                break
-
-            print(f"\nTransmit: '{text}'")
-            transmit_text(text)
-            print("Transmisie completa!\n")
-
-    except KeyboardInterrupt:
-        print("\n")
-
-    finally:
-        cleanup()
-        print("GPIO eliberat. La revedere!")
-
-if __name__ == "__main__":
-    main()
